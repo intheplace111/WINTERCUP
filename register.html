@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>WINTER CUP 2026 — Регистрация</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo-slot">
+        <img src="img/logo.png" alt="WINTER CUP 2026">
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="matches.html">Ивенты</a></li>
+          <li><a href="teams.html">Команды и игроки</a></li>
+          <li><a href="register.html">Регистрация</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section" style="max-width:780px;margin:40px auto 24px;text-align:center;">
+      <span class="tag-green">ОТКРЫТЫЙ ОТБОР // WTC'26</span>
+      <h1>ЗАЯВКА НА УЧАСТИЕ В ТУРНИРЕ</h1>
+      <p style="margin-top:8px;">
+        Заполните анкету ниже. После проверки модератором ваш профиль
+        автоматически появится в общем списке участников WTC'26.
+      </p>
+    </div>
+
+
+    <div class="section">
+      <form id="wtc-reg-form" class="reg-box px-frame-green">
+        <div class="reg-grid">
+          <div class="reg-field">
+            <label>Игровой никнейм *</label>
+            <input type="text" id="f-nick" class="reg-input" placeholder="Например: deko" required>
+          </div>
+          <div class="reg-field">
+            <label>Имя и Фамилия *</label>
+            <input type="text" id="f-real" class="reg-input" placeholder="Денис Жуков" required>
+          </div>
+          <div class="reg-field">
+            <label>Возраст *</label>
+            <input type="text" id="f-age" class="reg-input" placeholder="22 года" required>
+          </div>
+          <div class="reg-field">
+            <label>Страна и город *</label>
+            <input type="text" id="f-origin" class="reg-input" placeholder="Россия, Москва" required>
+          </div>
+          <div class="reg-field full">
+            <label>Выберите дисциплины (можно несколько) *</label>
+            <div class="disc-checks">
+              <label class="disc-check-item"><input type="checkbox" name="disc" value="CS2"> Counter-Strike 2</label>
+              <label class="disc-check-item"><input type="checkbox" name="disc" value="Valorant"> Valorant</label>
+              <label class="disc-check-item"><input type="checkbox" name="disc" value="Шахматы 1×1"> Шахматы 1×1</label>
+              <label class="disc-check-item"><input type="checkbox" name="disc" value="EA FC 26"> EA SPORTS FC
+                26</label>
+              <label class="disc-check-item"><input type="checkbox" name="disc" value="Mortal Kombat 1"> Mortal Kombat
+                1</label>
+            </div>
+          </div>
+          <div class="reg-field">
+            <label>Клуб / Команда (или Free Agent)</label>
+            <input type="text" id="f-club" class="reg-input" placeholder="Название клуба или без команды">
+          </div>
+          <div class="reg-field full">
+            <label>Telegram или Discord для связи *</label>
+            <input type="text" id="f-contact" class="reg-input" placeholder="@username или discord_tag" required>
+          </div>
+        </div>
+
+        <button type="submit" id="reg-btn" class="btn-green">
+          ОТПРАВИТЬ ЗАЯВКУ НА МОДЕРАЦИЮ →
+        </button>
+        <div id="reg-msg" class="reg-status"></div>
+      </form>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-row">
+      <span>14–28 декабря // VK Play Арена</span>
+      <span>+7 952 587-80-78</span>
+      <span>wtc2026@gmail.com</span>
+      <span>www.wtc2026.ru</span>
+    </div>
+  </footer>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAB5KhgkA90mU_xNn3f4ac0S0ToqQubwt_nC7wC3Iq_kD2FzOXeM_pc5AcF7NcQERF/exec';
+
+    document.getElementById('wtc-reg-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('reg-btn');
+      const msg = document.getElementById('reg-msg');
+      btn.disabled = true;
+      btn.innerText = 'ОТПРАВКА ДАННЫХ...';
+
+      const picked = [...document.querySelectorAll('input[name="disc"]:checked')]
+        .map(el => el.value);
+      if (!picked.length) {
+        alert('Выберите хотя бы одну дисциплину!');
+        btn.disabled = false;
+        btn.innerText = 'ОТПРАВИТЬ ЗАЯВКУ НА МОДЕРАЦИЮ →';
+        return;
+      }
+
+      const payload = {
+        nick: document.getElementById('f-nick').value.trim(),
+        real: document.getElementById('f-real').value.trim(),
+        age: document.getElementById('f-age').value.trim(),
+        origin: document.getElementById('f-origin').value.trim(),
+        disc: picked.join(', '),
+        club: document.getElementById('f-club').value.trim() || 'Free Agent',
+        contact: document.getElementById('f-contact').value.trim()
+      };
+
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: JSON.stringify(payload)
+        });
+        msg.style.display = 'block';
+        msg.style.background = 'var(--green)';
+        msg.style.color = 'var(--blue-text)';
+        msg.innerText = '✓ ЗАЯВКА ПРИНЯТА! После проверки модератором вы появитесь в списке участников.';
+        e.target.reset();
+      } catch {
+        msg.style.display = 'block';
+        msg.style.background = 'var(--white)';
+        msg.style.color = 'var(--blue-text)';
+        msg.innerText = 'Ошибка отправки. Проверьте подключение или ссылку скрипта.';
+      }
+      btn.disabled = false;
+      btn.innerText = 'ОТПРАВИТЬ ЗАЯВКУ НА МОДЕРАЦИЮ →';
+    });
+  </script>
+</body>
+
+</html>

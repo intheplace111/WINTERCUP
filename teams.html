@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>WINTER CUP 2026 — Команды и игроки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo-slot">
+        <img src="img/logo.png" alt="WINTER CUP 2026">
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="matches.html">Ивенты</a></li>
+          <li><a href="teams.html" class="active">Команды и игроки</a></li>
+          <li><a href="register.html">Регистрация</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section" style="display:flex;flex-direction:column;align-items:flex-start;">
+      <span class="tag-green">ВТК // 2026 // КЛУБНЫЙ ЗАЧЁТ И РЕЙТИНГ HLTV</span>
+      <h1>КОМАНДЫ И ИГРОКИ</h1>
+    </div>
+
+    <div class="section">
+      <h2>РЕЙТИНГ КОМАНД</h2>
+      <div id="teams-rosters-container">Загрузка рейтинга команд...</div>
+    </div>
+
+    <div class="section">
+      <h2>РЕЙТИНГ ИГРОКОВ</h2>
+      <div id="players-rating-container">Загрузка рейтинга игроков...</div>
+    </div>
+
+    <div class="section">
+      <h2>ОБЩИЙ КЛУБНЫЙ ЗАЧЁТ</h2>
+      <div class="table-wrap px-frame-green">
+        <table>
+          <thead></thead>
+          <tbody id="clubs-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>14–28 декабря // VK Play Арена</span>
+      <span>+7 952 587-80-78</span>
+      <span>wtc2026@gmail.com</span>
+      <span>www.wtc2026.ru</span>
+    </div>
+  </footer>
+  <script src="js/sheets-sync.js"></script>
+</body>
+
+</html>

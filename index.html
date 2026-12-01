@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>WINTER CUP 2026 — Главная</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="scroll-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-slot"><img src="img/logo.png" alt="WINTER CUP 2026"></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="matches.html">Ивенты</a></li>
+          <li><a href="teams.html">Команды и игроки</a></li>
+          <li><a href="register.html">Регистрация</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <div class="hero-dark-wrap">
+    <section class="full-cover" id="heroCover">
+      <div></div>
+      <div class="cover-center">
+        <div>
+          <div class="cover-tag">МОСКВА // VK PLAY АРЕНА // 14–28 ДЕКАБРЯ</div>
+          <h1>WINTER CUP<br>2026</h1>
+          <div class="prize-pill">ПРИЗОВОЙ ФОНД — 12 000 000 ₽</div>
+          <p style="margin-bottom: 24px;">Главный зимний LAN-турнир по 5 дисциплинам. Полгода квалификаций и прямые
+            инвайты грандов.</p>
+          <a href="matches.html" class="btn-green">СЕТКА И МАТЧИ</a>
+          <a href="register.html" class="btn-green">
+            ПОДАТЬ ЗАЯВКУ НА ТУРНИР →
+          </a>
+
+        </div>
+        <div class="cover-frame">
+          <div class="cover-img-slot"><img src="img/cover.png" onerror="this.style.display='none'"></div>
+          <div class="cover-frame-foot"><span>WTC'26 // MAIN STAGE</span><span>ПРИЗОВОЙ ФОНД: 12 МЛН ₽</span></div>
+        </div>
+      </div>
+      <div class="scroll-hint">▼ ЛИСТАЙТЕ ВНИЗ К ТУРНИРУ И НОВОСТЯМ ▼</div>
+    </section>
+  </div>
+  <main class="container">
+    <div class="section info-split">
+      <div class="grid-2x2">
+        <div class="green-card"><span class="tag-blue">01 // ГРУППЫ</span>
+          <h3>Кабинки студий</h3>
+          <p>Групповые матчи проводятся в кабинках в малых студиях VK Play Арены.</p>
+        </div>
+        <div class="green-card"><span class="tag-blue">02 // ПЛЕЙ-ОФФ</span>
+          <h3>Главная сцена</h3>
+          <p>Решающие матчи на вылет и гранд-финалы проходят на главной сцене.</p>
+        </div>
+        <div class="green-card"><span class="tag-blue">03 // КЛУБНЫЙ ЗАЧЁТ</span>
+          <h3>Система очков</h3>
+          <p>1 место — 15, 2 место — 10, 3 место — 5, 4 место — 3 очка.</p>
+        </div>
+        <div class="green-card"><span class="tag-blue">04 // СОЛО-ТЕГИ</span>
+          <h3>Под знамёнами клубов</h3>
+          <p>Шахматисты, фиферы и бойцы MK представляют теги своих организаций.</p>
+        </div>
+      </div>
+      <div class="poster-card">
+        <div class="poster-art">
+          <div style="font-size: 11px;">MOSCOW // LAN FINALS</div>
+          <div class="big-year">WTC'26</div>
+          <div style="font-size: 12px; color: var(--white);">ПРИЗОВОЙ ФОНД: 12 000 000 ₽</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: bold;"><span>5
+            ДИСЦИПЛИН</span><span>VK PLAY ARENA</span></div>
+      </div>
+    </div>
+
+    <div class="section" id="live-banner-box">
+      <div class="live-card-green">
+        <div class="live-top-row">
+          <div class="live-badge"><span class="live-dot"></span> ЗАГРУЗКА ЭФИРА ИЗ ТАБЛИЦЫ...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+        <h2 style="margin: 0;">ХРОНИКА И ГЛАВНЫЕ НОВОСТИ ВТК</h2>
+        <span class="tag-blue" style="margin: 0;">VK PLAY ARENA // РЕПОРТАЖ</span>
+      </div>
+      <div id="news-container">Загрузка новостей...</div>
+    </div>
+  </main>
+
+  <script>
+    const header = document.getElementById('mainHeader');
+    const cover = document.getElementById('heroCover');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('visible', window.scrollY >= cover.offsetHeight - 80);
+    });
+  </script>
+  <script src="js/sheets-sync.js"></script>
+</body>
+<footer>
+  <div class="container footer-row">
+    <span>14–28 декабря // VK Play Арена</span>
+    <span>+7 952 587-80-78</span>
+    <span>wtc2026@gmail.com</span>
+    <span>www.wtc2026.ru</span>
+  </div>
+</footer>
+
+
+</html>

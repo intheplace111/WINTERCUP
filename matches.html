@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>WINTER CUP 2026 — Ивенты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo-slot"><img src="img/logo.png" alt="WINTER CUP 2026"></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="matches.html">Ивенты</a></li>
+                    <li><a href="teams.html">Команды и игроки</a></li>
+                    <li><a href="register.html">Регистрация</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="events-view" class="section">
+            <span class="tag-blue">WINTER CUP 2026 // 5 ДИСЦИПЛИН</span>
+            <h1>ИВЕНТЫ ТУРНИРА</h1>
+            <div class="events-list" id="events-container" style="margin-top: 20px;">Загрузка дисциплин...</div>
+        </div>
+
+        <div id="tournament-view" style="display: none;">
+            <div class="section" id="mvp-section"></div>
+            <div class="section">
+                <button class="btn-blue" onclick="closeEvent()" style="margin-bottom: 16px;">← ВСЕ ИВЕНТЫ</button>
+                <h1 id="ev-title">ДИСЦИПЛИНА</h1>
+            </div>
+            <div class="section" id="playoff-section"></div>
+            <div class="section" id="standings-section"></div>
+            <div class="section" id="participants-section"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-row">
+            <span>14–28 декабря // VK Play Арена</span>
+            <span>+7 952 587-80-78</span>
+            <span>wtc2026@gmail.com</span>
+            <span>www.wtc2026.ru</span>
+        </div>
+    </footer>
+
+    <script src="js/matches-engine.js"></script>
+</body>
+
+</html>
